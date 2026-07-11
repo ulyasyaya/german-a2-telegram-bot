@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import os
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from telegram import Bot
 
@@ -56,8 +57,12 @@ def get_daily_lesson():
     if max_day < 1:
         raise RuntimeError("В проекте не найдено ни одного урока.")
 
-    # Урок меняется каждый календарный день и после последнего начинается заново.
-    lesson_day = ((date.today().toordinal() - 1) % max_day) + 1
+    moscow_today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+    start_date = date(2026, 7, 11)
+
+    days_since_start = (moscow_today - start_date).days
+    lesson_day = (days_since_start % max_day) + 1
+
     return loader.load_lesson(lesson_day)
 
 
