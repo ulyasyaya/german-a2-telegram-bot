@@ -69,6 +69,7 @@ def get_daily_lesson():
 def build_messages() -> list[str]:
     lesson = get_daily_lesson()
     messages: list[str] = [format_intro(lesson)]
+    answers: list[str] = []
 
     for index, item in enumerate(lesson.vocabulary):
         messages.append(
@@ -84,38 +85,54 @@ def build_messages() -> list[str]:
 
         for index, question in enumerate(lesson.reading.questions):
             question_text = format_reading_question(lesson, index)
+
             options = "\n".join(
                 f"{number}. {option}"
                 for number, option in enumerate(question.options, start=1)
             )
-            correct_answer = question.options[question.correct_index]
 
             messages.append(
                 f"{question_text}\n\n"
                 f"{options}\n\n"
-                f"Правильный ответ: {correct_answer}\n"
-                f"{question.explanation}"
+                "_Сначала выбери ответ самостоятельно._"
+            )
+
+            correct_answer = question.options[question.correct_index]
+            answers.append(
+                f"*Чтение, вопрос {index + 1}:* {correct_answer}\n"
+                f"_{question.explanation}_"
             )
 
     if lesson.grammar:
-        grammar_text = format_grammar_section(lesson)
+        messages.append(format_grammar_section(lesson))
+
         exercise = lesson.grammar.exercise
         options = "\n".join(
             f"{number}. {option}"
             for number, option in enumerate(exercise.options, start=1)
         )
-        correct_answer = exercise.options[exercise.correct_index]
 
         messages.append(
-            f"{grammar_text}\n\n"
+            f"*Задание по грамматике*\n\n"
             f"{options}\n\n"
-            f"Правильный ответ: {correct_answer}\n"
-            f"{exercise.explanation}"
+            "_Сначала выбери ответ самостоятельно._"
+        )
+
+        correct_answer = exercise.options[exercise.correct_index]
+        answers.append(
+            f"*Грамматика:* {correct_answer}\n"
+            f"_{exercise.explanation}_"
+        )
+
+    if answers:
+        messages.append(
+            "✅ *Ответы для проверки*\n\n"
+            + "\n\n".join(answers)
         )
 
     messages.append(
-        "Урок на сегодня готов. Попробуй сначала ответить самостоятельно, "
-        "а потом проверь правильные ответы."
+        "Готово на сегодня 🇩🇪\n"
+        "До следующего урока!"
     )
 
     return messages
@@ -136,9 +153,10 @@ async def send_daily_lesson() -> None:
     for message in build_messages():
         for part in split_message(message):
             await bot.send_message(
-                chat_id=chat_id,
-                text=part,
-            )
+    chat_id=chat_id,
+    text=part,
+    parse_mode="Markdown",
+)
             await asyncio.sleep(0.5)
 
 
