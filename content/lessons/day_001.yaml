@@ -1,0 +1,90 @@
+day: 1
+title: "Моя семья"
+title_de: "Meine Familie"
+block: 1
+week: 1
+
+vocabulary:
+  - word: "die Familie"
+    translation: "семья"
+    example: "Meine Familie ist groß."
+    example_ru: "Моя семья большая."
+  - word: "der Vater"
+    translation: "отец"
+    example: "Mein Vater arbeitet in Berlin."
+    example_ru: "Мой отец работает в Берлине."
+  - word: "die Mutter"
+    translation: "мать"
+    example: "Meine Mutter kocht sehr gut."
+    example_ru: "Моя мама очень хорошо готовит."
+  - word: "der Bruder"
+    translation: "брат"
+    example: "Ich habe einen Bruder."
+    example_ru: "У меня есть брат."
+  - word: "die Schwester"
+    translation: "сестра"
+    example: "Meine Schwester studiert Medizin."
+    example_ru: "Моя сестра учится на медика."
+  - word: "die Großeltern"
+    translation: "бабушка и дедушка"
+    example: "Meine Großeltern wohnen auf dem Land."
+    example_ru: "Мои бабушка и дедушка живут в деревне."
+
+grammar:
+  rule_id: possessivpronomen
+  title: "Possessivpronomen"
+  explanation: |
+    Притяжательные местоимения показывают принадлежность:
+    mein (мой), dein (твой), sein (его), ihr (её), unser (наш).
+    Они склоняются: mein Vater, meine Mutter, mein Kind.
+  exercise:
+    question: "Das ist ___ Schwester."
+    options:
+      - text: "meine"
+        correct: true
+      - text: "mein"
+        correct: false
+      - text: "meinen"
+        correct: false
+    explanation: "Schwester — женский род, поэтому meine."
+
+reading:
+  title: "Meine Familie"
+  text: |
+    Hallo! Ich heiße Anna. Ich bin 25 Jahre alt und komme aus München.
+    Meine Familie ist nicht sehr groß. Mein Vater heißt Thomas und er ist Ingenieur.
+    Meine Mutter heißt Petra. Sie arbeitet als Lehrerin.
+    Ich habe einen Bruder. Er heißt Max und er ist 22 Jahre alt.
+    Max studiert an der Universität. Am Wochenende besuchen wir oft unsere Großeltern.
+    Sie wohnen in einem kleinen Dorf bei München.
+  questions:
+    - question: "Was macht Annas Mutter beruflich?"
+      options:
+        - text: "Sie ist Lehrerin"
+          correct: true
+        - text: "Sie ist Ärztin"
+          correct: false
+        - text: "Sie ist Ingenieurin"
+          correct: false
+      explanation: "Im Text steht: Meine Mutter ... arbeitet als Lehrerin."
+    - question: "Wie alt ist Max?"
+      options:
+        - text: "22 Jahre"
+          correct: true
+        - text: "25 Jahre"
+          correct: false
+        - text: "30 Jahre"
+          correct: false
+      explanation: "Max ist 22 Jahre alt."
+    - question: "Wo wohnen die Großeltern?"
+      options:
+        - text: "In einem Dorf bei München"
+          correct: true
+        - text: "In Berlin"
+          correct: false
+        - text: "In München"
+          correct: false
+      explanation: "Sie wohnen in einem kleinen Dorf bei München."
+
+review_grammar_ids: []
+review_vocabulary_from_days: []

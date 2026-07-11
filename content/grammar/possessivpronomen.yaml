@@ -1,0 +1,6 @@
+rule_id: possessivpronomen
+title: "Possessivpronomen (притяжательные местоимения)"
+explanation: |
+  mein (мой), dein (твой), sein (его), ihr (её), unser (наш), euer (ваш), ihr (их).
+  Они склоняются как неопределённый артикль: mein Vater, meine Mutter, mein Kind.
+example: "Das ist meine Schwester. — Это моя сестра."

@@ -1,0 +1,7 @@
+rule_id: akkusativ_artikel
+title: "Akkusativ — прямой падеж"
+explanation: |
+  Винительный падеж отвечает на вопрос «кого? что?» (wen? was?).
+  Артикли: der → den, die → die, das → das.
+  После винительного падежа часто стоят: kaufen, essen, trinken, haben, sehen.
+example: "Ich kaufe den Apfel. — Я покупаю яблоко."

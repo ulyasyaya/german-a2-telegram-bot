@@ -1,0 +1,92 @@
+day: 2
+title: "Дом"
+title_de: "Zuhause"
+block: 1
+week: 1
+
+vocabulary:
+  - word: "die Wohnung"
+    translation: "квартира"
+    example: "Meine Wohnung ist klein, aber gemütlich."
+    example_ru: "Моя квартира маленькая, но уютная."
+  - word: "das Zimmer"
+    translation: "комната"
+    example: "Das Schlafzimmer ist im zweiten Stock."
+    example_ru: "Спальня на втором этаже."
+  - word: "die Küche"
+    translation: "кухня"
+    example: "In der Küche koche ich jeden Tag."
+    example_ru: "На кухне я готовлю каждый день."
+  - word: "das Badezimmer"
+    translation: "ванная"
+    example: "Das Badezimmer ist neu."
+    example_ru: "Ванная комната новая."
+  - word: "der Balkon"
+    translation: "балкон"
+    example: "Auf dem Balkon trinke ich morgens Kaffee."
+    example_ru: "На балконе я пью кофе по утрам."
+  - word: "die Miete"
+    translation: "арендная плата"
+    example: "Die Miete ist 800 Euro pro Monat."
+    example_ru: "Аренда — 800 евро в месяц."
+
+grammar:
+  rule_id: sein_haben
+  title: "Глаголы sein и haben"
+  explanation: |
+    sein (быть): ich bin, du bist, er ist, wir sind.
+    haben (иметь): ich habe, du hast, er hat, wir haben.
+    В описании дома часто используют оба: Die Wohnung ist groß. Ich habe einen Balkon.
+  exercise:
+    question: "Die Wohnung ___ sehr hell."
+    options:
+      - text: "ist"
+        correct: true
+      - text: "hat"
+        correct: false
+      - text: "sind"
+        correct: false
+    explanation: "Описываем состояние — используем sein: Die Wohnung ist hell."
+
+reading:
+  title: "Meine neue Wohnung"
+  text: |
+    Seit zwei Monaten wohne ich in einer neuen Wohnung in Hamburg.
+    Die Wohnung hat drei Zimmer: ein Wohnzimmer, ein Schlafzimmer und ein Arbeitszimmer.
+    Die Küche ist modern und das Badezimmer ist klein, aber praktisch.
+    Mein Lieblingsort ist der Balkon. Von dort sehe ich den Park.
+    Die Miete ist nicht billig, aber die Lage ist perfekt.
+    Ich bin sehr zufrieden mit meiner Wohnung.
+  questions:
+    - question: "Wie viele Zimmer hat die Wohnung?"
+      options:
+        - text: "Drei"
+          correct: true
+        - text: "Zwei"
+          correct: false
+        - text: "Vier"
+          correct: false
+      explanation: "Die Wohnung hat drei Zimmer."
+    - question: "Was ist der Lieblingsort der Person?"
+      options:
+        - text: "Der Balkon"
+          correct: true
+        - text: "Die Küche"
+          correct: false
+        - text: "Das Badezimmer"
+          correct: false
+      explanation: "Mein Lieblingsort ist der Balkon."
+    - question: "Wo wohnt die Person?"
+      options:
+        - text: "In Hamburg"
+          correct: true
+        - text: "In München"
+          correct: false
+        - text: "In Berlin"
+          correct: false
+      explanation: "Ich wohne in einer neuen Wohnung in Hamburg."
+
+review_grammar_ids:
+  - possessivpronomen
+review_vocabulary_from_days:
+  - 1

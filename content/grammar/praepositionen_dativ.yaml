@@ -1,0 +1,6 @@
+rule_id: praepositionen_dativ
+title: "Предлоги с Dativ"
+explanation: |
+  Предлоги in, an, auf, bei, mit, von, zu, nach требуют Dativ при указании места.
+  in + dem = im, an + dem = am, bei + dem = beim, zu + dem = zum.
+example: "Ich bin in der Schule. — Я в школе."

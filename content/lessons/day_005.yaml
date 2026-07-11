@@ -1,0 +1,93 @@
+day: 5
+title: "В городе"
+title_de: "In der Stadt"
+block: 1
+week: 2
+
+vocabulary:
+  - word: "die Straße"
+    translation: "улица"
+    example: "Die Straße ist sehr breit."
+    example_ru: "Улица очень широкая."
+  - word: "der Platz"
+    translation: "площадь"
+    example: "Wir treffen uns am Platz."
+    example_ru: "Мы встречаемся на площади."
+  - word: "die Ampel"
+    translation: "светофор"
+    example: "An der Ampel warte ich."
+    example_ru: "На светофоре я жду."
+  - word: "die Richtung"
+    translation: "направление"
+    example: "In welche Richtung gehen wir?"
+    example_ru: "В каком направлении мы идём?"
+  - word: "geradeaus"
+    translation: "прямо"
+    example: "Gehen Sie geradeaus und dann links."
+    example_ru: "Идите прямо, потом налево."
+  - word: "die Ecke"
+    translation: "угол, уголок"
+    example: "An der Ecke ist eine Bäckerei."
+    example_ru: "На углу пекарня."
+
+grammar:
+  rule_id: praepositionen_dativ
+  title: "Предлоги с Dativ (место)"
+  explanation: |
+    Предлоги in, an, auf, bei + Dativ указывают место:
+    in der Straße, am Platz, an der Ecke, in der Stadt.
+    Сокращения: in + dem = im, an + dem = am.
+  exercise:
+    question: "Ich warte ___ der Ampel."
+    options:
+      - text: "an"
+        correct: true
+      - text: "auf"
+        correct: false
+      - text: "in"
+        correct: false
+    explanation: "an der Ampel — у светофора (Dativ, женский род)."
+
+reading:
+  title: "Stadtspaziergang"
+  text: |
+    Am Samstag mache ich einen Spaziergang durch die Stadt.
+    Ich gehe geradeaus die Hauptstraße entlang. An der Ampel biege ich links ab.
+    Am Platz steht ein schöner Brunnen. Viele Touristen machen Fotos.
+    An der Ecke von Hauptstraße und Marktplatz finde ich eine kleine Bäckerei.
+    Ich kaufe ein Brötchen und setze mich auf eine Bank im Park.
+    Die Stadt ist am Wochenende ruhig und angenehm.
+  questions:
+    - question: "Wohin biegt die Person an der Ampel ab?"
+      options:
+        - text: "Links"
+          correct: true
+        - text: "Rechts"
+          correct: false
+        - text: "Geradeaus"
+          correct: false
+      explanation: "An der Ampel biege ich links ab."
+    - question: "Was steht am Platz?"
+      options:
+        - text: "Ein Brunnen"
+          correct: true
+        - text: "Eine Kirche"
+          correct: false
+        - text: "Ein Museum"
+          correct: false
+      explanation: "Am Platz steht ein schöner Brunnen."
+    - question: "Was kauft die Person in der Bäckerei?"
+      options:
+        - text: "Ein Brötchen"
+          correct: true
+        - text: "Ein Brot"
+          correct: false
+        - text: "Einen Kuchen"
+          correct: false
+      explanation: "Ich kaufe ein Brötchen."
+
+review_grammar_ids:
+  - akkusativ_artikel
+review_vocabulary_from_days:
+  - 3
+  - 4

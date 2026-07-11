@@ -1,0 +1,92 @@
+day: 4
+title: "В ресторане"
+title_de: "Im Restaurant"
+block: 1
+week: 2
+
+vocabulary:
+  - word: "die Speisekarte"
+    translation: "меню"
+    example: "Können wir die Speisekarte haben?"
+    example_ru: "Можно меню?"
+  - word: "die Vorspeise"
+    translation: "закуска"
+    example: "Als Vorspeise nehme ich die Suppe."
+    example_ru: "На закуску я возьму суп."
+  - word: "das Hauptgericht"
+    translation: "основное блюдо"
+    example: "Mein Hauptgericht ist Schnitzel."
+    example_ru: "Моё основное блюдо — шницель."
+  - word: "die Rechnung"
+    translation: "счёт"
+    example: "Die Rechnung, bitte!"
+    example_ru: "Счёт, пожалуйста!"
+  - word: "der Kellner"
+    translation: "официант"
+    example: "Der Kellner ist sehr freundlich."
+    example_ru: "Официант очень дружелюбный."
+  - word: "das Trinkgeld"
+    translation: "чаевые"
+    example: "In Deutschland gibt man 5–10 % Trinkgeld."
+    example_ru: "В Германии оставляют 5–10% чаевых."
+
+grammar:
+  rule_id: akkusativ_artikel
+  title: "Akkusativ в ресторане"
+  explanation: |
+    При заказе используем Akkusativ: Ich nehme den Fisch, eine Suppe, das Wasser.
+    После «für»: für den Gast, für die Gruppe.
+  exercise:
+    question: "Ich bestelle ___ Schnitzel."
+    options:
+      - text: "ein"
+        correct: true
+      - text: "einen"
+        correct: false
+      - text: "einem"
+        correct: false
+    explanation: "Schnitzel — средний род: ein Schnitzel (Akkusativ = Nominativ)."
+
+reading:
+  title: "Ein Abend im Restaurant"
+  text: |
+    Gestern Abend waren wir in einem italienischen Restaurant.
+    Der Kellner brachte uns die Speisekarte. Als Vorspeise bestellten wir Bruschetta.
+    Mein Hauptgericht war Pasta mit Tomatensoße — es war köstlich!
+    Meine Freundin nahm den Fisch. Zum Dessert aßen wir Tiramisu.
+    Die Rechnung betrug 65 Euro. Wir gaben 7 Euro Trinkgeld.
+    Es war ein schöner Abend!
+  questions:
+    - question: "Was war das Hauptgericht der Person?"
+      options:
+        - text: "Pasta mit Tomatensoße"
+          correct: true
+        - text: "Fisch"
+          correct: false
+        - text: "Schnitzel"
+          correct: false
+      explanation: "Mein Hauptgericht war Pasta mit Tomatensoße."
+    - question: "Wie viel Trinkgeld gaben sie?"
+      options:
+        - text: "7 Euro"
+          correct: true
+        - text: "5 Euro"
+          correct: false
+        - text: "10 Euro"
+          correct: false
+      explanation: "Wir gaben 7 Euro Trinkgeld."
+    - question: "Welche Küche hatte das Restaurant?"
+      options:
+        - text: "Italienisch"
+          correct: true
+        - text: "Deutsch"
+          correct: false
+        - text: "Französisch"
+          correct: false
+      explanation: "In einem italienischen Restaurant."
+
+review_grammar_ids:
+  - akkusativ_artikel
+review_vocabulary_from_days:
+  - 2
+  - 3

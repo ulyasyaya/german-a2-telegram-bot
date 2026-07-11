@@ -1,0 +1,6 @@
+rule_id: dativ_bei
+title: "Dativ после предлога «bei»"
+explanation: |
+  Предлог «bei» означает «у, при, при работе» и требует Dativ.
+  bei + dem = beim (у врача, на работе).
+example: "Ich bin beim Arzt. — Я у врача."

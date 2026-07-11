@@ -1,0 +1,94 @@
+day: 6
+title: "Здоровье"
+title_de: "Gesundheit"
+block: 1
+week: 2
+
+vocabulary:
+  - word: "der Arzt"
+    translation: "врач"
+    example: "Ich gehe zum Arzt."
+    example_ru: "Я иду к врачу."
+  - word: "die Apotheke"
+    translation: "аптека"
+    example: "Medikamente bekommt man in der Apotheke."
+    example_ru: "Лекарства можно получить в аптеке."
+  - word: "das Medikament"
+    translation: "лекарство"
+    example: "Nehmen Sie dieses Medikament dreimal täglich."
+    example_ru: "Принимайте это лекарство три раза в день."
+  - word: "die Tablette"
+    translation: "таблетка"
+    example: "Eine Tablette nach dem Essen."
+    example_ru: "Одна таблетка после еды."
+  - word: "das Fieber"
+    translation: "лихорадка"
+    example: "Ich habe Fieber — 38 Grad."
+    example_ru: "У меня температура — 38 градусов."
+  - word: "der Husten"
+    translation: "кашель"
+    example: "Seit drei Tagen habe ich Husten."
+    example_ru: "Кашель уже три дня."
+
+grammar:
+  rule_id: dativ_bei
+  title: "Dativ после «bei» и «zu»"
+  explanation: |
+    bei + Dativ = у кого-то/где-то: beim Arzt, bei der Apotheke.
+    zu + Dativ = к кому-то/куда: zum Arzt, zur Apotheke.
+    zum = zu + dem, zur = zu + der.
+  exercise:
+    question: "Ich gehe ___ Apotheke."
+    options:
+      - text: "zur"
+        correct: true
+      - text: "zum"
+        correct: false
+      - text: "zur die"
+        correct: false
+    explanation: "Apotheke — женский род: zur Apotheke (zu + der)."
+
+reading:
+  title: "Maria ist krank"
+  text: |
+    Maria fühlt sich nicht gut. Seit gestern hat sie Fieber und Husten.
+    Am Morgen ruft sie beim Arzt an und macht einen Termin.
+    Der Arzt untersucht Maria und sagt: "Sie haben eine Erkältung."
+    Er schreibt ein Rezept für Medikamente. Maria geht zur Apotheke.
+    In der Apotheke kauft sie Tabletten und Hustensaft.
+    "Nehmen Sie die Tabletten dreimal täglich und ruhen Sie sich aus", sagt die Apothekerin.
+    Nach drei Tagen geht es Maria schon besser.
+  questions:
+    - question: "Welche Symptome hat Maria?"
+      options:
+        - text: "Fieber und Husten"
+          correct: true
+        - text: "Kopfschmerzen"
+          correct: false
+        - text: "Bauchschmerzen"
+          correct: false
+      explanation: "Sie hat Fieber und Husten."
+    - question: "Was kauft Maria in der Apotheke?"
+      options:
+        - text: "Tabletten und Hustensaft"
+          correct: true
+        - text: "Vitamine"
+          correct: false
+        - text: "Pflaster"
+          correct: false
+      explanation: "Sie kauft Tabletten und Hustensaft."
+    - question: "Wie oft soll Maria die Tabletten nehmen?"
+      options:
+        - text: "Dreimal täglich"
+          correct: true
+        - text: "Einmal täglich"
+          correct: false
+        - text: "Zweimal täglich"
+          correct: false
+      explanation: "Nehmen Sie die Tabletten dreimal täglich."
+
+review_grammar_ids:
+  - praepositionen_dativ
+review_vocabulary_from_days:
+  - 4
+  - 5

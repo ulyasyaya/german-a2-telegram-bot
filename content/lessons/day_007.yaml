@@ -1,0 +1,95 @@
+day: 7
+title: "Повторение недели"
+title_de: "Wiederholung"
+block: 1
+week: 2
+
+vocabulary:
+  - word: "die Wiederholung"
+    translation: "повторение"
+    example: "Wiederholung ist wichtig für das Lernen."
+    example_ru: "Повторение важно для обучения."
+  - word: "üben"
+    translation: "упражняться"
+    example: "Ich übe jeden Tag Deutsch."
+    example_ru: "Я занимаюсь немецким каждый день."
+  - word: "lernen"
+    translation: "учить, изучать"
+    example: "Wir lernen neue Wörter."
+    example_ru: "Мы учим новые слова."
+  - word: "verstehen"
+    translation: "понимать"
+    example: "Verstehst du den Text?"
+    example_ru: "Ты понимаешь текст?"
+  - word: "der Fortschritt"
+    translation: "прогресс"
+    example: "Mein Fortschritt ist gut."
+    example_ru: "Мой прогресс хороший."
+
+grammar:
+  rule_id: possessivpronomen
+  title: "Повторение: Possessivpronomen"
+  explanation: |
+    Повторим притяжательные местоимения:
+    mein/meine, dein/deine, sein/seine, ihr/ihre, unser/unsere.
+    Род определяет окончание: mein Bruder, meine Schwester.
+  exercise:
+    question: "Das ist ___ Vater."
+    options:
+      - text: "mein"
+        correct: true
+      - text: "meine"
+        correct: false
+      - text: "meinen"
+        correct: false
+    explanation: "Vater — мужской род: mein Vater."
+
+reading:
+  title: "Eine Woche Deutsch lernen"
+  text: |
+    Eine Woche ist vergangen! In sieben Tagen habe ich viel gelernt.
+    Ich kenne jetzt Wörter über Familie, Wohnung, Einkaufen und Gesundheit.
+    Am Anfang war alles schwer, aber mit täglicher Übung wird es leichter.
+    Mein Fortschritt motiviert mich. Ich verstehe einfache Texte besser.
+    Nächste Woche lerne ich über Arbeit und Freizeit.
+    Deutsch lernen macht Spaß!
+  questions:
+    - question: "Wie viele Tage hat die Person gelernt?"
+      options:
+        - text: "Sieben Tage"
+          correct: true
+        - text: "Fünf Tage"
+          correct: false
+        - text: "Zehn Tage"
+          correct: false
+      explanation: "In sieben Tagen habe ich viel gelernt."
+    - question: "Was motiviert die Person?"
+      options:
+        - text: "Der Fortschritt"
+          correct: true
+        - text: "Die Prüfung"
+          correct: false
+        - text: "Der Lehrer"
+          correct: false
+      explanation: "Mein Fortschritt motiviert mich."
+    - question: "Was lernt die Person nächste Woche?"
+      options:
+        - text: "Arbeit und Freizeit"
+          correct: true
+        - text: "Familie und Wohnung"
+          correct: false
+        - text: "Reisen und Urlaub"
+          correct: false
+      explanation: "Nächste Woche lerne ich über Arbeit und Freizeit."
+
+review_grammar_ids:
+  - sein_haben
+  - akkusativ_artikel
+  - dativ_bei
+review_vocabulary_from_days:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6

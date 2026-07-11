@@ -1,0 +1,93 @@
+day: 3
+title: "Покупки"
+title_de: "Einkaufen"
+block: 1
+week: 1
+
+vocabulary:
+  - word: "der Supermarkt"
+    translation: "супермаркет"
+    example: "Ich gehe in den Supermarkt."
+    example_ru: "Я иду в супермаркет."
+  - word: "der Einkauf"
+    translation: "покупка, покупки"
+    example: "Der Einkauf dauert 30 Minuten."
+    example_ru: "Покупки занимают 30 минут."
+  - word: "der Preis"
+    translation: "цена"
+    example: "Der Preis ist zu hoch."
+    example_ru: "Цена слишком высокая."
+  - word: "die Kasse"
+    translation: "касса"
+    example: "An der Kasse bezahle ich."
+    example_ru: "На кассе я плачу."
+  - word: "das Angebot"
+    translation: "акция, предложение"
+    example: "Heute gibt es ein gutes Angebot."
+    example_ru: "Сегодня хорошая акция."
+  - word: "die Tüte"
+    translation: "пакет"
+    example: "Brauchen Sie eine Tüte?"
+    example_ru: "Вам нужен пакет?"
+
+grammar:
+  rule_id: akkusativ_artikel
+  title: "Akkusativ — прямой падеж"
+  explanation: |
+    Винительный падеж (Akkusativ): der → den, die → die, das → das.
+    После глаголов движения с направлением: in den Supermarkt, durch den Park.
+    После глаголов: kaufen, brauchen, haben.
+  exercise:
+    question: "Ich kaufe ___ Apfel."
+    options:
+      - text: "den"
+        correct: true
+      - text: "der"
+        correct: false
+      - text: "dem"
+        correct: false
+    explanation: "Apfel — мужской род, в Akkusativ: der → den."
+
+reading:
+  title: "Samstagseinkauf"
+  text: |
+    Jeden Samstag gehe ich in den Supermarkt um die Ecke.
+    Heute brauche ich Milch, Brot, Äpfel und Käse.
+    Im Supermarkt sehe ich ein Angebot für Joghurt — zwei für den Preis von einem!
+    Ich lege alles in den Wagen und gehe zur Kasse.
+    Die Schlange ist lang, aber ich warte geduldig.
+    Am Ende bezahle ich 24 Euro und nehme meine Tüte mit nach Hause.
+  questions:
+    - question: "Wann geht die Person einkaufen?"
+      options:
+        - text: "Jeden Samstag"
+          correct: true
+        - text: "Jeden Montag"
+          correct: false
+        - text: "Jeden Tag"
+          correct: false
+      explanation: "Jeden Samstag gehe ich in den Supermarkt."
+    - question: "Was kauft die Person NICHT?"
+      options:
+        - text: "Fleisch"
+          correct: true
+        - text: "Milch"
+          correct: false
+        - text: "Brot"
+          correct: false
+      explanation: "Im Text: Milch, Brot, Äpfel und Käse — Fleisch wird nicht erwähnt."
+    - question: "Wie viel bezahlt die Person?"
+      options:
+        - text: "24 Euro"
+          correct: true
+        - text: "20 Euro"
+          correct: false
+        - text: "30 Euro"
+          correct: false
+      explanation: "Am Ende bezahle ich 24 Euro."
+
+review_grammar_ids:
+  - sein_haben
+review_vocabulary_from_days:
+  - 1
+  - 2
