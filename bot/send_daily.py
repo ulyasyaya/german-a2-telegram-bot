@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import os
+import html
+import re
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -136,7 +138,32 @@ def build_messages() -> list[str]:
     )
 
     return messages
+def markdown_to_html(text: str) -> str:
+    """Безопасно преобразует простое форматирование в HTML для Telegram."""
+    escaped = html.escape(text)
 
+    # **жирный**
+    escaped = re.sub(
+        r"\*\*([^*\n]+)\*\*",
+        r"<b>\1</b>",
+        escaped,
+    )
+
+    # *жирный*
+    escaped = re.sub(
+        r"\*([^*\n]+)\*",
+        r"<b>\1</b>",
+        escaped,
+    )
+
+    # _курсив_
+    escaped = re.sub(
+        r"_([^_\n]+)_",
+        r"<i>\1</i>",
+        escaped,
+    )
+
+    return escaped
 
 async def send_daily_lesson() -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -154,8 +181,8 @@ async def send_daily_lesson() -> None:
         for part in split_message(message):
             await bot.send_message(
     chat_id=chat_id,
-    text=part,
-    parse_mode="Markdown",
+    text=markdown_to_html(part),
+    parse_mode="HTML",
 )
             await asyncio.sleep(0.5)
 
