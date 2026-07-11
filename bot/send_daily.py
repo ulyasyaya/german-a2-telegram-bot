@@ -1,0 +1,141 @@
+from __future__ import annotations
+
+import asyncio
+import os
+from datetime import date
+
+from telegram import Bot
+
+from bot.services.lesson_engine import (
+    format_grammar_section,
+    format_intro,
+    format_reading_question,
+    format_reading_text,
+    format_vocabulary_item,
+)
+from bot.services.lesson_loader import LessonLoader
+
+
+TELEGRAM_MESSAGE_LIMIT = 4000
+
+
+def split_message(text: str, limit: int = TELEGRAM_MESSAGE_LIMIT) -> list[str]:
+    """Делит длинный урок на несколько сообщений Telegram."""
+    if len(text) <= limit:
+        return [text]
+
+    parts: list[str] = []
+    current = ""
+
+    for paragraph in text.split("\n\n"):
+        candidate = f"{current}\n\n{paragraph}".strip()
+
+        if len(candidate) <= limit:
+            current = candidate
+            continue
+
+        if current:
+            parts.append(current)
+
+        while len(paragraph) > limit:
+            parts.append(paragraph[:limit])
+            paragraph = paragraph[limit:]
+
+        current = paragraph
+
+    if current:
+        parts.append(current)
+
+    return parts
+
+
+def get_daily_lesson():
+    loader = LessonLoader()
+    max_day = loader.get_max_day()
+
+    if max_day < 1:
+        raise RuntimeError("В проекте не найдено ни одного урока.")
+
+    # Урок меняется каждый календарный день и после последнего начинается заново.
+    lesson_day = ((date.today().toordinal() - 1) % max_day) + 1
+    return loader.load_lesson(lesson_day)
+
+
+def build_messages() -> list[str]:
+    lesson = get_daily_lesson()
+    messages: list[str] = [format_intro(lesson)]
+
+    for index, item in enumerate(lesson.vocabulary):
+        messages.append(
+            format_vocabulary_item(
+                item,
+                index,
+                len(lesson.vocabulary),
+            )
+        )
+
+    if lesson.reading:
+        messages.append(format_reading_text(lesson))
+
+        for index, question in enumerate(lesson.reading.questions):
+            question_text = format_reading_question(lesson, index)
+            options = "\n".join(
+                f"{number}. {option}"
+                for number, option in enumerate(question.options, start=1)
+            )
+            correct_answer = question.options[question.correct_index]
+
+            messages.append(
+                f"{question_text}\n\n"
+                f"{options}\n\n"
+                f"Правильный ответ: {correct_answer}\n"
+                f"{question.explanation}"
+            )
+
+    if lesson.grammar:
+        grammar_text = format_grammar_section(lesson)
+        exercise = lesson.grammar.exercise
+        options = "\n".join(
+            f"{number}. {option}"
+            for number, option in enumerate(exercise.options, start=1)
+        )
+        correct_answer = exercise.options[exercise.correct_index]
+
+        messages.append(
+            f"{grammar_text}\n\n"
+            f"{options}\n\n"
+            f"Правильный ответ: {correct_answer}\n"
+            f"{exercise.explanation}"
+        )
+
+    messages.append(
+        "Урок на сегодня готов. Попробуй сначала ответить самостоятельно, "
+        "а потом проверь правильные ответы."
+    )
+
+    return messages
+
+
+async def send_daily_lesson() -> None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+
+    if not token:
+        raise RuntimeError("Не задан TELEGRAM_BOT_TOKEN.")
+
+    if not chat_id:
+        raise RuntimeError("Не задан TELEGRAM_CHAT_ID.")
+
+    bot = Bot(token=token)
+
+    for message in build_messages():
+        for part in split_message(message):
+            await bot.send_message(
+                chat_id=chat_id,
+                text=part,
+            )
+            await asyncio.sleep(0.5)
+
+
+if __name__ == "__main__":
+    asyncio.run(send_daily_lesson())
